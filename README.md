@@ -14,11 +14,12 @@ brew install kitsunekode/tap/sweep
 After a release tag `vX.Y.Z` exists with binary assets attached:
 
 ```sh
+git switch -c release/sweep-X.Y.Z
 bin/update-formula X.Y.Z
 git add Formula/sweep.rb
 git commit -m "sweep X.Y.Z"
-git push
+git push -u origin HEAD
 ```
 
-The script downloads each platform's `.sha256` sidecar from the release and
+The script downloads each platform's `.gz.sha256` sidecar from the release and
 writes the digests into the formula.
